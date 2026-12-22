@@ -55,9 +55,14 @@ python car_dealership_demo.py
 
 The script initialises the tokenizer and runs sample message validation, keyword retrieval, and citation verification. The tokenizer may be downloaded from Hugging Face the first time it runs.
 
-## Main file
+## Interactive HTML demo
 
-- `car_dealership_demo.py` — demo implementation.
+Open `index.html` in a browser, or visit the hosted page once GitHub Pages is enabled. The page provides interactive examples for complaint validation, Arabic normalisation, sample policy search, and citation checks. It runs as a browser-only demonstration and is not connected to the Python script or a live AI model.
+
+## Main files
+
+- `index.html` — interactive browser demo.
+- `car_dealership_demo.py` — Python demo implementation.
 
 ## Notes
 
