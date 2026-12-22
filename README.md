@@ -1,5 +1,7 @@
 # Car Dealership AI Demo
 
+[![Launch Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://binjadidm-png.github.io/car-dealership-ai-demo/)
+
 A small Python demonstration of AI-oriented components for a car dealership workflow. It includes message validation, Arabic text normalisation, policy retrieval examples, search evaluation helpers, and a citation-verification guardrail.
 
 ## What is included
