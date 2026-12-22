@@ -12,6 +12,9 @@
     .hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,rgba(25,43,67,.96),rgba(16,29,48,.88));margin-bottom:22px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:8px 0 12px}.hero p{max-width:720px;color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{font-size:12px;padding:5px 10px;border-radius:999px;background:#1d3049;color:#c5d7ee;border:1px solid #304864}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}.card h3{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{margin:13px 0}.field label{display:block;font-size:13px;color:#c6d5e8;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #31445f;background:#0c1728;color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:85px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:9px;color:#c6d5e8;font-size:13px;margin:12px 0}.check input{width:auto;accent-color:var(--accent)}button{border:0;border-radius:11px;padding:11px 16px;background:var(--accent);color:#071a1b;font-weight:800;font:inherit;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#233b58;color:#dceaff}.result{margin-top:14px;padding:13px;border:1px solid var(--line);background:#0d192a;border-radius:12px;color:#dce9f8;font-size:13px;min-height:48px;white-space:pre-wrap}.result:empty{display:none}.result.good{border-color:#286653}.result.bad{border-color:#70404b}.policy{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#0d192a}.policy strong{color:var(--accent);font-size:12px}.policy p{margin:5px 0 0;font-size:13px;color:#d4e0ef}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.metric{background:#0d192a;border:1px solid var(--line);padding:12px;border-radius:12px}.metric b{display:block;font-size:21px;color:var(--blue)}.metric span{font-size:11px;color:var(--muted)}.notice{margin-top:20px;padding:14px 16px;border-radius:13px;border:1px solid #66532d;background:#2b2517;color:#e9d7a9;font-size:12px}.foot{text-align:center;color:#73869f;font-size:12px;margin-top:28px}.wide{grid-column:1/-1}
     @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.status{white-space:nowrap}.wrap{padding:22px 14px 40px}.hero{padding:22px}.row{grid-template-columns:1fr}}
+
+    .chat{padding:0;overflow:hidden}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}.chat-identity{display:flex;align-items:center;gap:12px}.chat-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:13px;background:#25463f;color:var(--accent);font-weight:900}.chat-head h3{margin:0}.chat-head .sub{margin:0}.chat-reset{font-size:12px;padding:8px 12px;white-space:nowrap}.chat-log{height:340px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px;background:#0d1728;scroll-behavior:smooth}.chat-message{display:flex;flex-direction:column;gap:5px;align-items:flex-start;max-width:88%;align-self:flex-start}.chat-message.user{align-self:flex-end;align-items:flex-end}.chat-label{font-size:11px;color:var(--muted)}.chat-bubble{padding:12px 15px;border:1px solid var(--line);border-radius:14px 4px 14px 14px;background:#17263c;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.user .chat-bubble{background:#22574f;border-color:#34776a;color:#f2fff9;border-radius:4px 14px 14px 14px}.chat-refs{display:flex;flex-wrap:wrap;gap:6px}.chat-ref{font-size:11px;border:1px solid #38576a;color:var(--accent);border-radius:7px;padding:3px 8px}.chat-controls{padding:16px 22px 20px}.chat-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chat-prompt{font-size:12px;border:1px solid var(--line);background:#17263c;color:#cde1f5;border-radius:999px;padding:7px 11px}.chat-form{display:flex;gap:9px}.chat-form input{min-width:0;flex:1}.chat-form button{flex:none}.chat-note{font-size:11px;color:var(--muted);margin:10px 0 0}@media(max-width:600px){.chat-head,.chat-controls{padding:15px}.chat-log{height:320px;padding:15px}.chat-message{max-width:95%}.chat-form button{padding:10px 12px}}
+
   </style>
 </head>
 <body>
@@ -24,11 +27,26 @@
   <section class="hero">
     <div class="eyebrow">SMART CUSTOMER OPERATIONS</div>
     <h2>مساعد ذكي لخدمات ومعاملات السيارات</h2>
-    <p>واجهة توضيحية لاستقبال الشكاوى، البحث في السياسات، وفحص الاستشهادات. جرّب الأدوات التفاعلية أدناه وشاهد النتائج مباشرة.</p>
+    <p>واجهة توضيحية لاستقبال الشكاوى، البحث في السياسات، وفحص الاستشهادات. تحدث مع المساعد أو جرّب الأدوات التفاعلية أدناه وشاهد النتائج مباشرة.</p>
     <div class="chips"><span class="chip">Pydantic Validation</span><span class="chip">Arabic Normalisation</span><span class="chip">BM25 Search</span><span class="chip">Citation Guardrails</span></div>
   </section>
 
   <main class="grid">
+
+    <section class="card wide chat" aria-labelledby="chatTitle">
+      <div class="chat-head"><div class="chat-identity"><div class="chat-icon" aria-hidden="true">AI</div><div><h3 id="chatTitle">المساعد الذكي للمعرض</h3><p class="sub">محادثة تجريبية · سياسات الاسترداد وخدمة العملاء</p></div></div><button type="button" id="chatReset" class="secondary chat-reset">محادثة جديدة</button></div>
+      <div id="chatLog" class="chat-log" role="log" aria-label="رسائل المحادثة" aria-live="polite"></div>
+      <div class="chat-controls">
+        <div class="chat-prompts" aria-label="أسئلة مقترحة">
+          <button type="button" class="chat-prompt">كم مدة طلب الاسترداد؟</button>
+          <button type="button" class="chat-prompt">كيف يرجع المبلغ؟</button>
+          <button type="button" class="chat-prompt">سيارتي متضررة، وش أسوي؟</button>
+        </div>
+        <form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" required maxlength="1000" placeholder="اكتب سؤالك هنا..." aria-label="رسالتك إلى المساعد"><button type="submit">إرسال</button></form>
+        <p class="chat-note">المساعد يعمل بقواعد وبيانات تجريبية داخل المتصفح دون اتصال بنموذج AI مباشر. لا تدخل بيانات شخصية.</p>
+      </div>
+    </section>
+
     <section class="card">
       <h3>01 — استقبال شكوى عميل</h3>
       <p class="sub">تحقق من بنية الرسالة والحقول المطلوبة.</p>
@@ -112,6 +130,50 @@
     const passed=checks.every(x=>x[1]), out=$("verifyResult");out.className="result "+(passed?"good":"bad");
     out.textContent=checks.map(([name,ok])=>(ok?"✓ ":"✕ ")+name).join("\n")+"\nالقرار: "+(passed?"مقبول":"مرفوض");
   });
+
+  function answerChat(message, previous) {
+  const q=message.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const ar=/[\u0600-\u06ff]/.test(message);
+  const result=(arabic,english,refs=[],topic=previous)=>({text:ar?arabic:english,refs,topic});
+  const has=regex=>regex.test(q);
+  const refs=[];
+  let topic=previous;
+  if(has(/متي.*(?:ينزل|يوصل|يرجع).*مبلغ|مده.*(?:تحويل|معالجه)|processing time|when.*(?:receive|get).*refund/)) return result("السياسة التجريبية لا تحدد مدة تحويل المبلغ، لكنها تحدد مهلة تقديم الطلب بـ14 يومًا.","The sample policy does not specify payment processing time, but sets a 14-day claim deadline.",["P03.2"],"refund");
+  if(has(/مده|كم يوم|خلال|مهله|متي|موعد|deadline|how long|how many days|within|claim period|time limit|[0-9]+\s*(يوم|days?)/)) refs.push("P03.2");
+  if(has(/طريقه (?:الاسترداد|الاسترجاع|ارجاع|ارجع|الدفع)|كيف يرجع|كيف ارجع|بطاقه|تحويل|الدفع|ايداع|payment|refund method|credit card|bank|how (?:is|will|do).*refund/)) refs.push("P03.3");
+  if(has(/متضرر|تضرر|ضرر|تالف|تلف|حادث|اهلي|يحق|استحق|damage|eligible|eligibility|qualify/)) refs.push("P03.1");
+  if(!refs.length && has(/استرد|استرج|ارجاع|تعويض|فلوس|مبلغ|refund|money back/)) refs.push("P03.1","P03.2","P03.3");
+  if(!refs.length && previous==="refund" && has(/كم|متي|تاخر|بعد|يوم|how long|when|late|days/)) refs.push("P03.2");
+  if(refs.length) {
+    const data={
+      "P03.1":["تتيح السياسة التجريبية استرداد المبلغ للسيارات المتضررة.","The sample policy makes refunds available for damaged cars."],
+      "P03.2":["يجب تقديم طلب الاسترداد خلال 14 يومًا. هذه مدة تقديم الطلب، وليست مدة تحويل المبلغ.","Claims must be submitted within 14 days. This is the claim deadline, not the payment processing time."],
+      "P03.3":["يُعاد مبلغ الاسترداد إلى وسيلة الدفع الأصلية.","Refunds are returned to the original payment method."]
+    };
+    return result(refs.map(r=>data[r][0]).join("\n\n")+"\n\nهذه سياسة تجريبية وليست سياسة معرض فعلية.",refs.map(r=>data[r][1]).join("\n\n")+"\n\nThis is sample data, not an actual dealership policy.",refs,"refund");
+  }
+  if(has(/شكوي|بلاغ|اعطال|عطل|مشكل|رسوم|مفقود|موظف|نظافه|complaint|report|broken|issue|overcharge|lost item|staff/)) return result("تقدر تبدأ بتعبئة نموذج استقبال شكوى العميل أسفل المحادثة: حدد الفرع، تاريخ البلاغ ونوع الشكوى، وهل تطلب استرداد المبلغ. النموذج يتحقق من البيانات فقط ولا يرسل بلاغًا فعليًا.","Use the complaint form below: select the branch, report date, complaint type and whether you request a refund. It validates the data but does not submit a real complaint.",[],"complaint");
+  if(has(/سعر|اسعار|شراء|بيع|تمويل|تقسيط|مخزون|price|inventory|financ|buy|sell/)) return result("ما عندي بيانات مباشرة عن السيارات المتوفرة أو الأسعار أو التمويل. أقدر أساعدك في سياسات الاسترداد التجريبية وتسجيل معلومات الشكوى.","I don't have live vehicle inventory, prices or financing data. I can help with the sample refund policy and complaint form.",[],topic);
+  if(has(/شكرا|مشكور|يعطيك|thanks|thank you/)) return result("العفو! إذا عندك سؤال ثاني عن الاسترداد أو الشكاوى، أنا حاضر.","You're welcome! Ask me another question about refunds or complaints.");
+  if(has(/^(السلام عليكم|سلام|هلا|مرحبا|اهلا|hi\b|hello\b|hey\b)/)) return result("يا هلا! كيف أقدر أساعدك؟ اسألني عن مدة الاسترداد، طريقة إرجاع المبلغ، أو تقديم شكوى.","Hello! How can I help? Ask about refund deadlines, payment methods or complaints.");
+  return result("ما لقيت إجابة مؤكدة لهذا السؤال ضمن البيانات المتاحة. تقدر تسألني عن أهلية الاسترداد، مهلة تقديم الطلب، وسيلة إرجاع المبلغ، أو نموذج الشكوى.","I couldn't find a supported answer in the available data. Ask about refund eligibility, the claim deadline, refund methods or the complaint form.");
+}
+  let chatTopic=null;
+  function chatMessage(role, message, refs=[]) {
+    const item=document.createElement("div"); item.className="chat-message "+role;
+    const label=document.createElement("span"); label.className="chat-label"; label.textContent=role==="user"?"أنت":"المساعد";
+    const bubble=document.createElement("div"); bubble.className="chat-bubble"; bubble.dir="auto"; bubble.textContent=message;
+    item.append(label,bubble);
+    if(refs.length){const list=document.createElement("div"); list.className="chat-refs"; refs.forEach(ref=>{const span=document.createElement("span");span.className="chat-ref";span.textContent="المصدر: "+ref;const policy=policies.find(p=>p.ref===ref);if(policy)span.title=policy.text;list.append(span);});item.append(list);}
+    $("chatLog").append(item); $("chatLog").scrollTop=$("chatLog").scrollHeight;
+  }
+  function resetChat(){chatTopic=null;$("chatLog").replaceChildren();chatMessage("assistant","يا هلا! أنا مساعد المعرض التجريبي. اسألني عن الاسترداد، مدة تقديم الطلب أو الشكاوى، وبجاوبك حسب البيانات المتاحة.");$("chatInput").value="";}
+  function sendChat(message){const value=message.trim();if(!value)return;chatMessage("user",value);const response=answerChat(value,chatTopic);chatTopic=response.topic;chatMessage("assistant",response.text,response.refs);$("chatInput").value="";$("chatInput").focus();}
+  $("chatForm").addEventListener("submit",event=>{event.preventDefault();sendChat($("chatInput").value);});
+  document.querySelectorAll(".chat-prompt").forEach(button=>button.addEventListener("click",()=>sendChat(button.textContent)));
+  $("chatReset").addEventListener("click",()=>{resetChat();$("chatInput").focus();});
+  resetChat();
+
   $("searchBtn").click();
 </script>
 </body>
