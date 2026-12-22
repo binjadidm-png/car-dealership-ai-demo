@@ -6,6 +6,7 @@ A small Python demonstration of AI-oriented components for a car dealership work
 
 ## What is included
 
+- **Interactive assistant chat:** ask questions in Arabic or English about the sample refund policies and complaint form. Rule-based answers show policy references when available; no API key is needed.
 - **Structured message validation:** a `DealerMessage` Pydantic model validates route, date, complaint type, and refund request fields.
 - **Arabic text normalisation:** converts Arabic-Indic digits to Western digits and normalises common Arabic letter variants.
 - **Policy retrieval demo:** BM25 keyword search, a simple token-overlap search placeholder, and a hybrid score-combination example over three sample refund-policy chunks.
@@ -59,7 +60,7 @@ The script initialises the tokenizer and runs sample message validation, keyword
 
 ## Interactive HTML demo
 
-Open `index.html` in a browser, or visit the hosted page once GitHub Pages is enabled. The page provides interactive examples for complaint validation, Arabic normalisation, sample policy search, and citation checks. It runs as a browser-only demonstration and is not connected to the Python script or a live AI model.
+Open `index.html` in a browser, or visit the hosted page once GitHub Pages is enabled. Start by typing a question into the assistant chat (for example, `كم مدة طلب الاسترداد؟` or `What is the refund deadline?`). The page also provides interactive examples for complaint validation, Arabic normalisation, sample policy search, and citation checks. The chat uses local rules, not a generative language model. It runs as a browser-only demonstration and is not connected to the Python script or a live AI model.
 
 ## Main files
 
