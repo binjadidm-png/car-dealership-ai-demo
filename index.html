@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Car Dealership AI | Demo</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#eef4ff;--muted:#9aabc3;--accent:#62d6b2;--blue:#83b7ff;--danger:#ff8d8d}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1b3450 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+    .wrap{max-width:1120px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#62d6b2,#4a8df0);display:grid;place-items:center;color:#071421;font-size:23px;font-weight:900}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em}.top h1{font-size:19px;margin:0}.status{border:1px solid #285c50;color:#8de6c9;background:#102b2a;padding:6px 12px;border-radius:999px;font-size:12px}
+    .hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,rgba(25,43,67,.96),rgba(16,29,48,.88));margin-bottom:22px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:8px 0 12px}.hero p{max-width:720px;color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{font-size:12px;padding:5px 10px;border-radius:999px;background:#1d3049;color:#c5d7ee;border:1px solid #304864}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}.card h3{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{margin:13px 0}.field label{display:block;font-size:13px;color:#c6d5e8;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #31445f;background:#0c1728;color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:85px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:9px;color:#c6d5e8;font-size:13px;margin:12px 0}.check input{width:auto;accent-color:var(--accent)}button{border:0;border-radius:11px;padding:11px 16px;background:var(--accent);color:#071a1b;font-weight:800;font:inherit;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#233b58;color:#dceaff}.result{margin-top:14px;padding:13px;border:1px solid var(--line);background:#0d192a;border-radius:12px;color:#dce9f8;font-size:13px;min-height:48px;white-space:pre-wrap}.result:empty{display:none}.result.good{border-color:#286653}.result.bad{border-color:#70404b}.policy{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#0d192a}.policy strong{color:var(--accent);font-size:12px}.policy p{margin:5px 0 0;font-size:13px;color:#d4e0ef}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.metric{background:#0d192a;border:1px solid var(--line);padding:12px;border-radius:12px}.metric b{display:block;font-size:21px;color:var(--blue)}.metric span{font-size:11px;color:var(--muted)}.notice{margin-top:20px;padding:14px 16px;border-radius:13px;border:1px solid #66532d;background:#2b2517;color:#e9d7a9;font-size:12px}.foot{text-align:center;color:#73869f;font-size:12px;margin-top:28px}.wide{grid-column:1/-1}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.status{white-space:nowrap}.wrap{padding:22px 14px 40px}.hero{padding:22px}.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">AI</div><div><div class="eyebrow">DEMO EXPERIENCE</div><h1>Car Dealership AI System</h1></div></div>
+    <div class="status">● نموذج تجريبي تفاعلي</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">SMART CUSTOMER OPERATIONS</div>
+    <h2>مساعد ذكي لخدمات ومعاملات السيارات</h2>
+    <p>واجهة توضيحية لاستقبال الشكاوى، البحث في السياسات، وفحص الاستشهادات. جرّب الأدوات التفاعلية أدناه وشاهد النتائج مباشرة.</p>
+    <div class="chips"><span class="chip">Pydantic Validation</span><span class="chip">Arabic Normalisation</span><span class="chip">BM25 Search</span><span class="chip">Citation Guardrails</span></div>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <h3>01 — استقبال شكوى عميل</h3>
+      <p class="sub">تحقق من بنية الرسالة والحقول المطلوبة.</p>
+      <form id="complaintForm">
+        <div class="field"><label for="route">الموقع / الفرع</label><input id="route" value="طريق الملك فهد" required></div>
+        <div class="row">
+          <div class="field"><label for="date">تاريخ البلاغ</label><input id="date" type="date" value="2026-10-30" required></div>
+          <div class="field"><label for="type">نوع الشكوى</label><select id="type"><option value="damage">ضرر بالمركبة</option><option value="broken">عطل</option><option value="overcharge">رسوم زائدة</option><option value="lost_item">غرض مفقود</option><option value="accessibility">إمكانية الوصول</option><option value="staff">خدمة الموظفين</option><option value="cleanliness">النظافة</option><option value="technical_issue">مشكلة تقنية</option><option value="other">أخرى</option></select></div>
+        </div>
+        <label class="check"><input id="refund" type="checkbox" checked> العميل يطلب استرداد المبلغ</label>
+        <button type="submit">التحقق من البلاغ</button>
+      </form>
+      <div id="complaintResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3>02 — تطبيع النص العربي</h3>
+      <p class="sub">تحويل الأرقام العربية وإزالة التشكيل وتوحيد بعض الحروف.</p>
+      <div class="field"><label for="arabicText">النص قبل المعالجة</label><textarea id="arabicText">أريد استرداد ١٤ يومًا عن السيارة المتضرّرة</textarea></div>
+      <button id="normaliseBtn" type="button">تطبيع النص</button>
+      <div id="normaliseResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3>03 — البحث في سياسة الاسترداد</h3>
+      <p class="sub">ابحث في مقتطفات السياسات التجريبية باستخدام كلمات مفتاحية.</p>
+      <div class="field"><label for="query">سؤال العميل</label><input id="query" value="How many days to claim a damage refund?"></div>
+      <button id="searchBtn" type="button">بحث في السياسات</button>
+      <div id="searchResult" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3>04 — فحص الاستشهادات</h3>
+      <p class="sub">تحقق من وجود المرجع وسريانه ودعمه للنص.</p>
+      <div class="field"><label for="answer">إجابة المساعد</label><textarea id="answer">Your claim must be submitted within 14 days. [P03.2]</textarea></div>
+      <button id="verifyBtn" type="button">فحص الإجابة</button>
+      <div id="verifyResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card wide">
+      <h3>مؤشرات التقييم</h3>
+      <p class="sub">أمثلة على المقاييس التي يمكن استخدامها عند تجهيز مجموعة أسئلة بإجابات مرجعية.</p>
+      <div class="metrics"><div class="metric"><b>Hit@1</b><span>هل النتيجة الصحيحة في المركز الأول؟</span></div><div class="metric"><b>Hit@5</b><span>هل النتيجة الصحيحة ضمن أول خمس نتائج؟</span></div><div class="metric"><b>MRR</b><span>متوسط الرتبة العكسية للنتيجة الصحيحة</span></div></div>
+    </section>
+  </main>
+  <aside class="notice">تنبيه: هذه صفحة HTML تفاعلية تعمل في المتصفح ببيانات وقواعد تجريبية مستقلة. ليست متصلة حاليًا بملف Python أو بنموذج ذكاء اصطناعي مباشر، ونتائج البحث محاكاة مبسطة وليست بحثًا متجهيًا فعليًا.</aside>
+  <footer class="foot">Car Dealership AI Demo · Built for demonstration purposes</footer>
+</div>
+<script>
+  const policies = [
+    {ref:"P03.1",text:"Refund Policy. Eligibility. Refunds are available for damage cars."},
+    {ref:"P03.2",text:"Refund Policy. Claim Period. Claims must be submitted within 14 days."},
+    {ref:"P03.3",text:"Refund Policy. Refund Method. Refunds are returned to the original payment method."}
+  ];
+  const $ = id => document.getElementById(id);
+  $("complaintForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const route=$("route").value.trim(), date=$("date").value, type=$("type").value;
+    const validRoute=/^[A-Za-z0-9٠-٩ء-ي\s]+$/.test(route);
+    const validDate=!!date && !Number.isNaN(Date.parse(date));
+    const validTypes=["damage","broken","overcharge","lost_item","accessibility","staff","cleanliness","other","technical_issue"];
+    const ok=validRoute && validDate && validTypes.includes(type);
+    const out=$("complaintResult"); out.className="result "+(ok?"good":"bad");
+    out.textContent=ok?"✓ تم التحقق من بنية البلاغ بنجاح.\n"+JSON.stringify({route,date,complaint_type:type,refund_requested:$("refund").checked},null,2):"✕ تعذر التحقق. راجع الموقع والتاريخ ونوع الشكوى.";
+  });
+  $("normaliseBtn").addEventListener("click",()=>{
+    let s=$("arabicText").value;
+    s=s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+    $("normaliseResult").className="result good"; $("normaliseResult").textContent="النص بعد التطبيع:\n"+s;
+  });
+  $("searchBtn").addEventListener("click",()=>{
+    const terms=$("query").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const ranked=policies.map(p=>({p,score:terms.reduce((n,t)=>n+(p.text.toLowerCase().includes(t)?1:0),0)})).sort((a,b)=>b.score-a.score);
+    $("searchResult").innerHTML="";
+    ranked.forEach(({p,score})=>{const el=document.createElement("div");el.className="policy";const strong=document.createElement("strong");strong.textContent=p.ref+" · تطابق الكلمات: "+score;const para=document.createElement("p");para.textContent=p.text;el.append(strong,para);$("searchResult").append(el);});
+  });
+  $("verifyBtn").addEventListener("click",()=>{
+    const answer=$("answer").value, ref=(answer.match(/\[([^\]]+)\]/)||[])[1]||"";
+    const doc=policies.find(p=>p.ref===ref), exists=!!doc, active=!!doc, supports=!!doc && answer.includes("14 days") && doc.text.includes("14 days");
+    const checks=[["وجود الاستشهاد",!!ref],["المرجع موجود",exists],["المرجع ساري",active],["النص مدعوم",supports]];
+    const passed=checks.every(x=>x[1]), out=$("verifyResult");out.className="result "+(passed?"good":"bad");
+    out.textContent=checks.map(([name,ok])=>(ok?"✓ ":"✕ ")+name).join("\n")+"\nالقرار: "+(passed?"مقبول":"مرفوض");
+  });
+  $("searchBtn").click();
+</script>
+</body>
+</html>
